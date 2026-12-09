@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "findingscorrelate"
+version = "1.0.0"
+description = "Each scanner sees one protocol; an attack path needs two or three of their findings at once. FindingsCorrelate reads all the reports and tells you which chains are complete."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "correlation", "attack-path", "risk-scoring", "reporting", "internal-pentest"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/FindingsCorrelate"
+Issues = "https://github.com/BegdeBekir/FindingsCorrelate/issues"
+
+[project.scripts]
+findingscorrelate = "findingscorrelate.cli:main"
+
+[tool.setuptools]
+packages = ["findingscorrelate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
