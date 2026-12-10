@@ -32,6 +32,16 @@ SECRETS = ["share-secret-*", "gpp-cpassword", "sysvol-script-*", "ad-password-in
 LATERAL = ["host-broad-local-admin", "laps-not-deployed", "laps-coverage-gap", "laps-broad-readers", "laps-broad-decryptor"]
 LINUX_PRIVESC = ["linux-sudo-*", "linux-suid-gtfobins", "linux-capabilities", "linux-root-group", "linux-docker-socket", "linux-shadow-readable",
                  "linux-sensitive-writable", "linux-cron-writable"]
+TAKEOVER = ["takeover-cname", "takeover-cname-unregistered", "takeover-ns", "takeover-ns-unregistered"]
+WEB_TRUST = ["web-cookie-flags", "web-cors-reflect", "web-cors-null", "content-js-secret", "web-host-header"]
+LEAKED_KEYS = ["code-leak", "content-js-secret", "content-env", "content-key", "content-config", "content-git", "urls-secret",
+               "content-actuator", "content-dump"]
+CLOUD_STORAGE = ["bucket-public-list", "bucket-public-write", "bucket-inventory"]
+FORGED_TOKEN = ["api-jwt-none", "api-jwt-signature"]
+API_REACH = ["api-bfla", "api-data-exposure", "api-bola", "api-delete-unauthorised"]
+EXPOSED_INTERNAL = ["subdomain-sensitive-exposed", "subdomain-internal-ip", "content-internal-hosts"]
+DEBUG_SURFACE = ["content-actuator", "content-debug", "content-phpinfo", "content-server-status", "web-verbose-errors", "content-admin",
+                 "content-git", "content-env"]
 LINUX_ENTRY = ["ssh-password-auth", "linux-ssh-password-auth", "default-login-ssh*", "linux-empty-password", "linux-ssh-empty-passwords"]
 
 
@@ -104,6 +114,38 @@ RULES = [
          "From the guest network internal addresses are reachable, and the internal scans report high or critical "
          "findings: a visitor's device is one step from them.",
          "Isolate the guest network (only internet egress, client isolation).", "T1133"),
+    Rule("chain-takeover-session", "Subdomain takeover + parent-domain trust (cookies, CORS)", "critical",
+         [TAKEOVER, WEB_TRUST], "network",
+         "A subdomain points to a resource anyone can claim, and the organisation's sites trust their own subdomains: "
+         "cookies without SameSite / Secure scoped to the parent domain, CORS that reflects origins, Host-header "
+         "reflection. Content served from the claimed subdomain reads or plants session cookies and calls the APIs "
+         "with the victims' sessions — phishing on the real domain comes for free.",
+         "Remove the dangling DNS records now; scope cookies to exact hosts (no Domain attribute) with SameSite and "
+         "Secure; allow-list CORS origins instead of trusting every subdomain.", "T1584.001"),
+    Rule("chain-leaked-keys-cloud", "Leaked credentials + the organisation's cloud storage", "high",
+         [LEAKED_KEYS, CLOUD_STORAGE], "network",
+         "Keys, passwords or configuration files are exposed in public code, client-side JavaScript, archived URLs or "
+         "files on the web servers, and the organisation's storage buckets were found. Cloud keys found this way are "
+         "routinely valid for those buckets (and more).",
+         "Revoke and rotate every exposed key; check the cloud audit logs for their use; make the buckets private.", "T1552.001", targets=1),
+    Rule("chain-api-forged-token", "Forged API tokens reach privileged functions or other users' data", "critical",
+         [FORGED_TOKEN, API_REACH], "host",
+         "The API accepts tokens with alg=none or without a valid signature, and the same API exposes admin functions, "
+         "other users' objects or sensitive fields: anyone can mint a token for any user or role and read or change "
+         "their data.",
+         "Verify every JWT signature with a fixed algorithm; then fix object- and function-level authorisation.", "T1550.001"),
+    Rule("chain-api-sqli-data", "SQL error from an API that also returns sensitive fields", "high",
+         [["api-sql-error"], ["api-data-exposure", "api-no-auth", "api-bola"]], "host",
+         "An API passes ids unescaped into SQL and the same API already returns sensitive or unauthorised data: the "
+         "injection is likely to read the whole database (password hashes included).",
+         "Use parameterised queries throughout; return only the fields the client needs.", "T1190"),
+    Rule("chain-exposed-internal-debug", "Internal / development systems on the internet with debug or source exposure", "high",
+         [EXPOSED_INTERNAL, DEBUG_SURFACE], "network",
+         "Development, admin or internal names resolve publicly and the web checks found debug endpoints, verbose "
+         "errors, exposed repositories or environment files: the systems meant to stay behind the VPN are reachable "
+         "and leak their internals.",
+         "Move non-production and admin systems behind the VPN / an allow-list; disable debug features and remove "
+         "repositories and .env files from web roots.", "T1190"),
     Rule("chain-wifi-credential-capture", "Enterprise Wi-Fi credentials exposed to a rogue access point", "high",
          [["eap-self-signed", "eap-default-certificate", "eap-public-ca", "wlan-eap-no-server-validation", "wlan-eap-no-server-name"],
           ["eap-weak-method", "eap-methods", "eap-identity-cleartext", "wlan-eap-*"]], "network",

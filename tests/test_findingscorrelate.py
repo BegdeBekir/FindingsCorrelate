@@ -121,3 +121,19 @@ def test_errors(tmp_path):
     (tmp_path / "x.json").write_text("{}")
     with pytest.raises(SystemExit):
         cli.main([str(tmp_path), "-q"])
+
+
+def test_web_chains():
+    assert "chain-takeover-session" not in chains(f("docs.example.com", "takeover-cname"))
+    c = chains(f("docs.example.com", "takeover-cname"), f("www.example.com", "web-cookie-flags", "medium"))
+    assert c["chain-takeover-session"].severity == "critical"
+    c = chains(f("acme/app", "code-leak"), f("acme-backup.s3.amazonaws.com", "bucket-public-list"))
+    assert c["chain-leaked-keys-cloud"].evidence["hosts"] == ["acme-backup.s3.amazonaws.com"]
+    c = chains(f("api.example.com", "api-jwt-none", "critical"), f("api.example.com", "api-bfla"), f("other.example.com", "api-bola"))
+    r = c["chain-api-forged-token"]
+    assert r.host == "api.example.com" and r.severity == "critical"
+    assert "chain-api-forged-token" not in chains(f("a.example.com", "api-jwt-none", "critical"), f("b.example.com", "api-bfla"))
+    c = chains(f("api.example.com", "api-sql-error"), f("api.example.com", "api-data-exposure"))
+    assert "chain-api-sqli-data" in c
+    c = chains(f("example.com", "subdomain-sensitive-exposed", "low"), f("dev.example.com", "content-actuator", "medium"))
+    assert "chain-exposed-internal-debug" in c
