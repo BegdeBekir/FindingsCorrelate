@@ -4,6 +4,10 @@
 
 **Each scanner sees one protocol; an attack path needs two or three of their findings at once. FindingsCorrelate reads all the reports and tells you which chains are complete.**
 
+![FindingsCorrelate — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 LLMNR answered on the wire is a medium finding; SMB signing not required is another. Together they are an NTLM relay.
 FindingsCorrelate reads any number of the toolkit's reports — files, directories, a PentestRunner output folder — removes
 duplicates, gives every host a score (critical 10, high 5, medium 2, low 1, plus the chains it is part of) and reports

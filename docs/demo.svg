@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1043" height="636" viewBox="0 0 1043 636" role="img" aria-label="findingscorrelate — network lab (Samba AD + services)">
+<rect width="1043" height="636" rx="10" fill="#0d1117"/>
+<rect width="1043" height="30" rx="10" fill="#161b22"/><rect y="20" width="1043" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="521" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">findingscorrelate — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">findingscorrelate eng/</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">HOST                   SCORE  CRIT  HIGH  MED  LOW  CHAINS  TOOLS  TOP FINDING</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">---------------------  -----  ----  ----  ---  ---  ------  -----  ------------------------------------------------------------</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">10.77.0.20             556    21    46    40   11   3       19     Microsoft IIS 8.5: HTTP.sys range header RCE / DoS (CVE-201…</tspan></text>
+<text x="20" y="143"><tspan fill="#c9d1d9">10.77.0.21             423    26    17    33   12   0       14     Exim 4.89: 'Return of the WIZard': remote command execution…</tspan></text>
+<text x="20" y="161"><tspan fill="#c9d1d9">10.77.0.10             399    14    30    27   20   5       25     GPP password for 'Administrator (built-in)' in Groups.xml</tspan></text>
+<text x="20" y="179"><tspan fill="#c9d1d9">10.77.0.100            133    2     12    19   5    1       15     OMI 1.6.6-0 vulnerable to OMIGOD (CVE-2021-38647)</tspan></text>
+<text x="20" y="197"><tspan fill="#c9d1d9">10.77.0.50             129    1     14    19   6    1       12     ProxyNotShell (CVE-2022-41040 / 41082): build 15.2.1118.7 i…</tspan></text>
+<text x="20" y="215"><tspan fill="#c9d1d9">10.77.0.40             91     8     2     0    1    0       2      Apache httpd 2.4.49: Path traversal and RCE (mod_cgi) in 2.…</tspan></text>
+<text x="20" y="233"><tspan fill="#c9d1d9">10.77.0.60             53     1     5     5    3    1       3      /etc/shadow is readable by auditor</tspan></text>
+<text x="20" y="251"><tspan fill="#c9d1d9">10.77.0.30             34     3     0     2    0    0       2      Redis 6.0.20: RediShell: Lua use-after-free, remote code ex…</tspan></text>
+<text x="20" y="269"><tspan fill="#c9d1d9">10.77.0.41             34     0     3     9    1    0       4      nginx 1.18.0: DNS resolver off-by-one: memory corruption (C…</tspan></text>
+<text x="20" y="287"><tspan fill="#c9d1d9">10.77.0.32             14     1     0     2    0    0       2      MongoDB without authentication</tspan></text>
+<text x="20" y="305"><tspan fill="#c9d1d9">10.77.0.42             12     0     0     6    0    0       4      End-of-life software: Apache Tomcat 8.5.100</tspan></text>
+<text x="20" y="323"><tspan fill="#c9d1d9">eng/02_portprobe.json  10     1     0     0    0    0       1      Zone 'from:02_portprobe.json' reachable: 51 open service(s)…</tspan></text>
+<text x="20" y="341"><tspan fill="#c9d1d9">10.77.0.34             9      0     0     4    1    0       3      End-of-life software: MySQL 5.7.44</tspan></text>
+<text x="20" y="359"><tspan fill="#c9d1d9">10.77.0.51             6      0     0     3    0    0       2      RDP does not require Network Level Authentication</tspan></text>
+<text x="20" y="377"><tspan fill="#c9d1d9">10.77.0.31             2      0     0     1    0    0       1      Redis password sent without TLS</tspan></text>
+<text x="20" y="395"><tspan fill="#c9d1d9">10.77.0.35             2      0     0     1    0    0       1      Memcached without authentication</tspan></text>
+<text x="20" y="413"><tspan fill="#c9d1d9">10.77.0.33             1      0     0     0    1    0       1      PostgreSQL without TLS</tspan></text>
+<text x="20" y="449"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET      FINDING</tspan></text>
+<text x="20" y="467"><tspan fill="#484f58">--------  ----------  ------------------------------------------------------------------------------------------------</tspan></text>
+<text x="20" y="485"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  network     NTLM relay to SMB: name poisoning or coercion + SMB signing not required — 10.77.0.20</tspan></text>
+<text x="20" y="503"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  network     NTLM relay to LDAP: coercion / mitm6 + LDAP signing or channel binding not enforced — 10.77.0.10</tspan></text>
+<text x="20" y="521"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  network     AD CS ESC8: coercible host + NTLM web enrolment — 10.77.0.100, 10.77.0.20</tspan></text>
+<text x="20" y="539"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  network     Unconstrained delegation + coercible domain controller — 10.77.0.10</tspan></text>
+<text x="20" y="557"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.60  Linux host: remote entry + local privilege escalation</tspan></text>
+<text x="20" y="575"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      network     Machine account quota + LDAP relay: resource-based delegation — 10.77.0.10</tspan></text>
+<text x="20" y="593"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      network     Roastable accounts + weak password policy — 10.77.0.10</tspan></text>
+<text x="20" y="611"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      network     Exposed credentials + shared local administrator — 10.77.0.10, 10.77.0.20, 10.77.0.50</tspan></text>
+</g>
+</svg>
